@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedrick Fouejio — Développeur Web Fullstack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --bg: #fdf8f0;
+      --surface: #fffdf7;
+      --border: #e4e8ef;
+      --text: #1a1f2e;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 2rem 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      width: fit-content;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 2rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* COMPETENCES */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+    }
+
+    .skill-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* PROJETS */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 0.25rem;
+    }
+
+    .project-link:hover { text-decoration: underline; }
+
+    /* A PROPOS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stat-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 60px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 1rem 0 2rem;
+      font-size: 1rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Cedrick F.</a>
+    <ul class="nav-links">
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">Disponible pour des projets</span>
+      <h1>
+        Bonjour, je suis<br/>
+        <span>Cedrick Fouejio</span>
+      </h1>
+      <p class="hero-desc">
+        Développeur web fullstack basé à Douala, Cameroun. Je conçois et déploie des applications web modernes — du backend Node.js jusqu'au frontend Angular — pour aider les entreprises à avoir une présence digitale efficace.
+      </p>
+      <div class="hero-actions">
+        <a href="#projets" class="btn-primary">Voir mes projets →</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- COMPETENCES -->
+  <section id="competences">
+    <p class="section-label">Ce que je maîtrise</p>
+    <h2 class="section-title">Compétences techniques</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>Backend — Node.js & Express</h3>
+        <p>Création d'APIs REST, gestion des routes, middlewares et authentification.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🅰️</div>
+        <h3>Frontend — Angular</h3>
+        <p>Applications web dynamiques avec components, routing et services Angular.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🍃</div>
+        <h3>Base de données — MongoDB</h3>
+        <p>Modélisation de données avec Mongoose et hébergement sur MongoDB Atlas.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>Déploiement</h3>
+        <p>Mise en ligne d'applications sur Vercel avec configuration de domaines et variables d'environnement.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <h3>Sites vitrines</h3>
+        <p>Création de sites HTML/CSS/JS modernes, responsives et rapides pour les entreprises locales.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📦</div>
+        <h3>Git & GitHub</h3>
+        <p>Versionnage du code, collaboration et gestion de projets avec Git et GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <p class="section-label">Ce que j'ai réalisé</p>
+    <h2 class="section-title">Projets</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Hysacam — Gestion des déchets</h3>
+        </div>
+        <p>
+          Application web fullstack pour la gestion et le suivi des collectes de déchets. Interface Angular connectée à une API REST Node.js/Express avec une base de données MongoDB Atlas. Déployée en production sur Vercel.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Angular</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Vercel</span>
+        </div>
+        <a href="https://hysacam-project-ft8njjt4g-cedrick-s-projects1.vercel.app" target="_blank" class="project-link">
+          Voir le projet ↗
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <h3>Isacam — Smart Waste Monitoring (en cours)</h3>
+        </div>
+        <p>
+          Plateforme de surveillance intelligente des poubelles connectées à des capteurs IoT. Visualisation en temps réel sur carte (Google Maps / OpenStreetMap) avec indicateurs colorés selon l'état des bacs. Stack Node.js + Angular.
+        </p>
+        <div class="project-tags">
+          <span class="tag">IoT</span>
+          <span class="tag">Angular</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Google Maps</span>
+          <span class="tag">En cours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- A PROPOS -->
+  <section id="about">
+    <p class="section-label">Qui suis-je</p>
+    <h2 class="section-title">À propos</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Je suis <strong>JIAZET FOUEJIO Cedrick</strong>, étudiant en 2ème année de génie logiciel à l'École Polytechnique de Douala. Passionné par le développement web, je me spécialise dans la création d'applications fullstack modernes.
+        </p>
+        <p>
+          Mon parcours m'a permis de travailler sur des projets concrets allant de la gestion de bases de données à l'intégration d'APIs REST, en passant par le déploiement d'applications en production.
+        </p>
+        <p>
+          Je suis disponible pour des missions freelance : sites vitrines, applications web, et projets sur mesure pour les entreprises à Douala et au Cameroun.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-row">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Projets fullstack déployés en production</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Technologies maîtrisées (Angular, Node.js, MongoDB)</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-number">📍</div>
+          <div class="stat-label">Basé à Douala, disponible à distance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Travaillons ensemble</p>
+    <h2 class="section-title">Me contacter</h2>
+    <div class="contact-box">
+      <p>
+        Vous avez un projet web ? Un site à créer ? N'hésitez pas à me contacter directement — je réponds rapidement.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:cedricklam237@gmail.com" class="contact-item">
+          📧 cedricklam237@gmail.com
+        </a>
+        <a href="https://wa.me/237676708685" target="_blank" class="contact-item">
+          💬 WhatsApp : +237 676 708 685
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 JIAZET FOUEJIO Cedrick — Développeur Web Fullstack · Douala, Cameroun</p>
+  </footer>
+
+</body>
+</html>
